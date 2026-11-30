@@ -2,6 +2,14 @@
 
 Agent context for working on the `spii-overview` repository.
 
+## Check before you publish (rule, 2026-11-30)
+
+Slips such as a wrong short link in a QR code cost the maintainer's trust, so:
+
+- **Take what the maintainer supplies literally.** A QR code, link, name, ORCID, DOI or other identifier is copied exactly, never retyped. If it has to be converted (for example a supplied QR SVG restyled for the slides), check afterwards that the result matches the original exactly: decode the QR code and compare the text.
+- **Open or decode every link and QR code before publishing.** That means fetching each URL and checking it does not return a 404 without a login, and decoding each QR code from the rendered page. In your report, say what you checked and how.
+- **Not checked is not done.** Anything you could not check is named explicitly as unchecked, and never reported as working.
+
 ## What this repo is
 
 A static, single-page overview of the six SPII deliverables, meant to be published as
