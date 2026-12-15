@@ -57,12 +57,12 @@ Each tool does one thing:
 
 | # | Step | Repository | Status |
 |---|---|---|---|
-| B1 | Start page "Researcher or infrastructure provider?" on the 2B site. The choice is remembered; links straight to a service (`#edit=`, `#map=`) skip the question. The overview page links to it | 2B, overview | ☐ |
-| B2 | Provider route: the three cards (Describe · Align · Assess), each with a GORC mini-card that highlights its elements | 2B, design system | ☐ |
+| B1 | The starting point: a **Start here** card on the overview page (near the top, with the catalogue's wheel): *Find services* (researchers, the 2B catalogue) and *I provide an infrastructure* (the providers' route), and a pointer straight to 1B for those who come for the principles alignment. The 2B catalogue says who it is for and links the route | overview, 2B | ☑ |
+| B2 | The providers' route (`2B/providers/`): the three cards (Describe · Align · Assess), each with a GORC mini-card that lights its elements; with an infrastructure on its way, the cards link to it and show what is done | 2B, design system | ☑ |
 | B3 | Researcher route: the wheel switches between three views, with all services plotted: **Normal** (as now), **Principles alignment** (coloured by POSI+SPII level), **Interoperability** (coloured by interoperability level) | catalogue | ☐ |
 | B4 | Filters on principles alignment level and on interoperability level | catalogue | ☐ |
 | B5 | Where the levels come from: each service in the catalogue gets a short summary of its latest assessments (level, date, link to the report). Interoperability from 3B's published reports; principles from a 1B report the provider adds in the description form | catalogue, 1B, 3B | ☐ |
-| B6 | The GORC mapping below, in the design system's `spii-deliverables.json` (so the overview, the 1A page and the cards all show it) and in the taxonomy where it applies | design system, overview, 2A | ☐ |
+| B6 | The GORC mapping below, in the design system's `spii-deliverables.json` (the overview page's cards and matrix, 1A included, and the route's mini-cards follow it). The 2A taxonomy already labels tool classes with their GORC perspective (researcher-facing tools and services, or enabling ICT), which matches | design system, overview, 2A | ☑ |
 
 GORC elements per route (from the feedback):
 
@@ -154,6 +154,7 @@ marked done here.
 | 15 Dec | C1–C5 (guidelines draft 0.4) | [spii-3a-capabilities-interoperability#27](https://github.com/surf-ori/spii-3a-capabilities-interoperability/pull/27), [#28](https://github.com/surf-ori/spii-3a-capabilities-interoperability/pull/28) |
 | 15 Dec | A2 (form in 3B) | [spii-3b-toolbox-shared-tools#12](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/12), [#13](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/13), [spii-design-system#21](https://github.com/surf-ori/spii-design-system/pull/21), [spii-2b-infrastructure-mapping#9](https://github.com/surf-ori/spii-2b-infrastructure-mapping/pull/9), [#10](https://github.com/surf-ori/spii-2b-infrastructure-mapping/pull/10) |
 | 16 Dec | A3, E1, E2 (files for /.well-known/, PID field, minting) | [eosc-services-catalog#26](https://github.com/surf-ori/eosc-services-catalog/pull/26) |
+| 16 Dec | B1, B2, B6 (Start here, the providers' route, the GORC mapping) | [spii-design-system#22](https://github.com/surf-ori/spii-design-system/pull/22), [spii-2b-infrastructure-mapping#11](https://github.com/surf-ori/spii-2b-infrastructure-mapping/pull/11), [spii-overview#28](https://github.com/surf-ori/spii-overview/pull/28) |
 
 ## Decisions needed
 
