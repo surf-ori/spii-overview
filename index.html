@@ -192,6 +192,14 @@
     .hero{grid-template-columns:1fr;}
   }
   .section-head{padding-block:8px 30px;}
+  /* Start here: the way in, for researchers and for infrastructure providers (the 2B service catalogue) */
+  .start-card{display:grid; grid-template-columns:minmax(0, 300px) minmax(0, 1fr); gap:32px; align-items:center; background:var(--surface); border:1px solid var(--border); border-top:3px solid var(--spii-2b, #B04A12); border-radius:10px; padding:24px 28px; margin-block:8px 48px;}
+  .start-pic img{display:block; width:100%; height:auto; border-radius:50%;}
+  .start-kicker{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--spii-2b-ink, #9A3F0E);}
+  .start-body h2{font-size:clamp(22px, 3vw, 28px); margin:6px 0 10px;}
+  .start-body > p{font-family:"Source Serif 4", Georgia, serif; color:var(--text-muted); font-size:16.5px; max-width:62ch; margin:0 0 18px;}
+  .start-body .start-note{font-family:inherit; font-size:14px; margin:16px 0 0;}
+  @media (max-width:700px){ .start-card{grid-template-columns:1fr; padding:20px 16px;} .start-pic{max-width:220px; margin:0 auto;} }
   .section-head h2{font-size:clamp(24px, 3.4vw, 32px); letter-spacing:-0.01em; margin:0 0 10px;}
   .section-head p{font-family:"Source Serif 4", Georgia, serif; color:var(--text-muted); font-size:16.5px; max-width:60ch; margin:0;}
   .deliv-grid{display:grid; grid-template-columns:1fr 1fr 1fr; grid-auto-rows:auto; gap:18px;}
@@ -300,6 +308,7 @@
 <nav class="wrap navbar">
   <div class="wordmark">SPII<span>.</span></div>
   <div class="navlinks">
+    <a href="#start">Start here</a>
     <a href="#deliverables">Deliverables</a>
     <a href="#way-of-working">Way of working</a>
     <a href="#about">About</a>
@@ -354,6 +363,22 @@
       </g>
     </svg>
     <p class="hero-diagram-hint">Hover over a hexagon to see what it is; click to open it.</p>
+  </div>
+</section>
+
+<section id="start" class="wrap" aria-labelledby="start-h">
+  <div class="start-card">
+    <a class="start-pic" href="https://surf-ori.github.io/spii-2b-infrastructure-mapping/" tabindex="-1" aria-hidden="true"><img src="assets/start-catalogue.webp" alt="" width="934" height="936"></a>
+    <div class="start-body">
+      <span class="start-kicker">Start here</span>
+      <h2 id="start-h">Find Open Science services, or connect your own</h2>
+      <p>The SPII service catalogue places Open Science infrastructures and services in the Netherlands on the stages of research: before, during and after. Researchers find the services for where they are in their research. Infrastructure providers make their infrastructure part of it in three steps: describe it, align it to the principles, and assess its interoperability.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://surf-ori.github.io/spii-2b-infrastructure-mapping/">Find services</a>
+        <a class="btn btn-secondary" href="https://surf-ori.github.io/spii-2b-infrastructure-mapping/providers/">I provide an infrastructure</a>
+      </div>
+      <p class="start-note">Here for the principles alignment and its Word report? That is step 2 for providers: <a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/">go straight to 1B</a>.</p>
+    </div>
   </div>
 </section>
 
