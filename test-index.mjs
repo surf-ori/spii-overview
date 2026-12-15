@@ -160,6 +160,14 @@ console.log('Task 5 (final accessibility + copy checks): OK');
 // --- Final-review fix verification ---
 assert.ok(!html.includes('fonts.googleapis.com'), 'fonts must be self-hosted, not loaded from Google Fonts');
 assert.ok(html.includes('<main>') || html.includes('<main '), 'page must have a <main> landmark');
+// Start here (feedback 16 December 2026): the way in, through the 2B service catalogue, for researchers and providers
+assert.ok(/<section id="start"[^>]*>[\s\S]*?<\/section>/.test(html), 'page must have the Start here section');
+const start = html.match(/<section id="start"[^>]*>([\s\S]*?)<\/section>/)[1];
+assert.ok(start.includes('href="https://surf-ori.github.io/spii-2b-infrastructure-mapping/">Find services<'), 'Start here must link researchers to the 2B service catalogue');
+assert.ok(start.includes('href="https://surf-ori.github.io/spii-2b-infrastructure-mapping/providers/">I provide an infrastructure<'), 'Start here must link providers to their route');
+assert.ok(start.includes('https://surf-ori.github.io/spii-1b-principles-alignment-tool/'), 'Start here must point those who come for 1B straight there');
+assert.ok(existsSync(new URL('./assets/start-catalogue.webp', import.meta.url)), 'the Start here picture must be in assets/');
+assert.ok(html.indexOf('id="start"') < html.indexOf('id="deliverables"'), 'Start here must come before the deliverables');
 
 const fontFiles = readdirSync(new URL('./fonts/', import.meta.url)).filter((f) => f.endsWith('.woff2'));
 assert.ok(fontFiles.length >= 3, 'fonts/ must contain the self-hosted woff2 files');
