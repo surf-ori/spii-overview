@@ -9,11 +9,12 @@ in which repository, in what order, and how far we are. It is updated as each st
 
 Two things got mixed up while building the journey between the tools:
 
-1. **1B lost POSI+SPII.** The current 1B interface loads its frameworks from a fixed list, and the
-   POSI+SPII merged framework (`posi+spii-merged-v0.5.json`, id `posi-spii`) is not on it. The file is
-   still in the repository, but the tool no longer offers it.
-2. **The interoperability form ended up in 1B.** 3B links each report to 1B together with the
-   interoperability framework, so 1B opens on interoperability instead of on the principles. The
+1. **1B seemed to have lost POSI+SPII.** It had not: 1B's default is POSI v2.0 with the three
+   complementary SPII principles (23 principles), the framework the working group chose on 1 October
+   2026. (The draft "POSI+SPII merged v0.5" was taken out on purpose after Nida's feedback of
+   10 November and stays out.) What people saw was point 2.
+2. **The interoperability form ended up in 1B.** 3B linked each report to 1B together with the
+   interoperability framework, so 1B opened on interoperability instead of on the principles. The
    interoperability assessment belongs in 3B.
 
 ## Where we want to be
@@ -44,12 +45,12 @@ Each tool does one thing:
 
 | # | Step | Repository | Status |
 |---|---|---|---|
-| A1.1 | Put POSI+SPII back in 1B as the first and default framework (also SPII Alignment v0.3 and SPII v0.1, which dropped off the same list) | 1B | ☐ |
-| A1.2 | 1B no longer opens the interoperability framework: 3B stops sending it, and the journey's "Align" step always opens POSI+SPII | 1B, 3B | ☐ |
-| A1.3 | Answers already given in 1B on interoperability stay readable and move to 3B on import (nothing is lost) | 1B, 3B | ☐ |
-| A2.1 | The interoperability assessment form in 3B: one question per guideline, grouped Part B (research objects) and Part C (the service), answers saved as you go, export via the shared export (Word, PDF, Markdown, JSON) | 3B | ☐ |
-| A2.2 | Button **Run the automatic checks**: runs the checks (in the browser where possible, otherwise through the checks API) and fills in the answers it can; a person can overrule each answer | 3B | ☐ |
-| A2.3 | For each guideline, **What to do**: the concrete steps for a provider (in `improvementAction` in the framework JSON), shown in the form and in the report | 3A, 3B | ☐ |
+| A1.1 | 1B opens on POSI+SPII (POSI v2.0 with the complementary SPII principles), also from the journey's "Align" step | 1B | ☑ |
+| A1.2 | 1B no longer takes the interoperability framework (a link with it gets a message pointing to 3B); 3B and the catalogue no longer send it | 1B, 3B, catalogue | ☑ |
+| A1.3 | Answers already given in 1B on interoperability stay saved and are taken over by 3B's form (nothing is lost) | 1B, 3B | ☑ |
+| A2.1 | The interoperability assessment form in 3B: an answer and a note per recommendation, grouped Part B (research objects) and Part C (the service) with their GORC elements, saved as you go, in the joint summary (Word, PDF, Markdown, JSON) and back on import | 3B, design system | ☑ |
+| A2.2 | **Run the checks and fill in the answers** (in the browser) and **Fill in the answers from this report**; a person's own answer is never overwritten. Through the checks API (F1) for what a browser may not read: still to do | 3B | ◐ |
+| A2.3 | For each recommendation, **What to do**: the concrete steps from the guidelines (`improvementAction` in `spii-interop-v0.4.json`), shown in the form | 3A, 3B | ☑ |
 | A3 | From the service description form: **Download for `/.well-known/`**: the API catalogue (`/.well-known/api-catalog`, RFC 9727 Link Set) and the service description it points to (EOSC service profile JSON), with a short "where to put these" note | catalogue | ☐ |
 
 ## B. One entry, two routes
@@ -75,10 +76,11 @@ GORC elements per route (from the feedback):
 
 | # | Step | Repository | Status |
 |---|---|---|---|
-| C1 | **Part B = research objects** (interoperability and standards of what a service holds: publications, data, software) and **Part C = the service** (interoperability of the tool itself). Each part opens with its GORC tiles highlighted: Part B research objects + standards/interoperability; Part C services & tools + standards/interoperability (and ICT for access) | 3A, 3B | ☐ |
-| C2 | **What to do** for each guideline: "as an infrastructure provider, concretely: …" (steps, the easiest route, an example file). The same text feeds A2.3 | 3A | ☐ |
-| C3 | Take over the changes in Maurits's version of 15 December (see the comparison below) | 3A | ☐ |
+| C1 | **Part B = research objects** (interoperability and standards of what a service holds: publications, data, software) and **Part C = the service** (interoperability of the tool itself). Each part opens with its GORC tiles highlighted: Part B research objects + standards/interoperability; Part C services & tools + standards/interoperability (and ICT for access) | 3A, 3B | ☑ |
+| C2 | **What to do** for each guideline: "as an infrastructure provider, concretely: …" (steps, the easiest route, an example file). The same text feeds A2.3 | 3A | ☑ |
+| C3 | Take over the changes in Maurits's version of 15 December (see the comparison below) | 3A | ☑ |
 | C4 | Keep the addition that the EOSC Federation resource catalogue guidelines (the OpenAIRE Guidelines) lead for literature, data and software: **already in Maurits's version and in ours (F3); kept** | 3A | ☑ |
+| C5 | A data contract (G3) is about the **research object**: its ODCS YAML file states at least the FAIR elements of Part B (a table per element, and an example that validates against ODCS v3.2.0) | 3A | ☑ |
 
 ### Comparison: Maurits's version (15 Dec) with the one before (22 Nov) and our draft 0.3
 
@@ -142,6 +144,15 @@ repository per backend would mean versions that must move in lockstep, for no ga
 
 Every step is tested (the repositories' own test workflows) and checked on the live site before it is
 marked done here.
+
+## Progress
+
+| Date | Step | Pull requests |
+|---|---|---|
+| 15 Dec | Plan | [spii-overview#25](https://github.com/surf-ori/spii-overview/pull/25) |
+| 15 Dec | A1 | [spii-1b-principles-alignment-tool#87](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/87), [spii-3b-toolbox-shared-tools#11](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/11), [eosc-services-catalog#25](https://github.com/surf-ori/eosc-services-catalog/pull/25) |
+| 15 Dec | C1–C5 (guidelines draft 0.4) | [spii-3a-capabilities-interoperability#27](https://github.com/surf-ori/spii-3a-capabilities-interoperability/pull/27), [#28](https://github.com/surf-ori/spii-3a-capabilities-interoperability/pull/28) |
+| 15 Dec | A2 (form in 3B) | [spii-3b-toolbox-shared-tools#12](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/12), [#13](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/13), [spii-design-system#21](https://github.com/surf-ori/spii-design-system/pull/21), [spii-2b-infrastructure-mapping#9](https://github.com/surf-ori/spii-2b-infrastructure-mapping/pull/9), [#10](https://github.com/surf-ori/spii-2b-infrastructure-mapping/pull/10) |
 
 ## Decisions needed
 
