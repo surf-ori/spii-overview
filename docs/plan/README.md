@@ -51,7 +51,7 @@ Each tool does one thing:
 | A2.1 | The interoperability assessment form in 3B: an answer and a note per recommendation, grouped Part B (research objects) and Part C (the service) with their GORC elements, saved as you go, in the joint summary (Word, PDF, Markdown, JSON) and back on import | 3B, design system | ☑ |
 | A2.2 | **Run the checks and fill in the answers** (in the browser) and **Fill in the answers from this report**; a person's own answer is never overwritten. Through the checks API (F1) for what a browser may not read: still to do | 3B | ◐ |
 | A2.3 | For each recommendation, **What to do**: the concrete steps from the guidelines (`improvementAction` in `spii-interop-v0.4.json`), shown in the form | 3A, 3B | ☑ |
-| A3 | From the service description form: **Download for `/.well-known/`**: the API catalogue (`/.well-known/api-catalog`, RFC 9727 Link Set) and the service description it points to (EOSC service profile JSON), with a short "where to put these" note | catalogue | ☐ |
+| A3 | From the service description form, **the files for the provider's server**: `/.well-known/api-catalog` (RFC 9727 Link Set), the service description it points to, `/.well-known/security.txt`, the `<link>` lines for the home page and the server settings (content type, CORS). The form takes the interfaces (API, OpenAPI description, documentation), MCP server and data contracts. The SPII 3B check finds G1.1, G1.2, G1.4, G1.7 and G1.8 valid on the generated files | catalogue | ☑ |
 
 ## B. One entry, two routes
 
@@ -106,8 +106,8 @@ table by table (python-docx), then checked against `guidelines/draft.md` in the 
 
 | # | Step | Repository | Status |
 |---|---|---|---|
-| E1 | A PID field in the service description (DOI, Handle, …), stored as `alternativeIdentifiers` in the EOSC model, shown on the card and in the `/.well-known/` files | catalogue | ☐ |
-| E2 | **Mint a PID** button where the backend is configured for it (DataCite, with a test account first); without configuration the button is not shown | catalogue API | ⚑ which PID service and whose account (SURF's DataCite membership?) |
+| E1 | A PID field in the service description (Handle or DOI, also pasted as a link), stored as `service.alternativeIdentifiers` in the EOSC model, shown on the card's detail as a link to its resolver and in the description file | catalogue | ☑ |
+| E2 | **Minting with SURF's PID service** (Handle, ePIC), with a metadata record after PIDINST read for services. A PID is permanent, so only after review: the provider ticks *Ask for one* (shown when the API mints), a maintainer runs the workflow *Mint PIDs*, which proposes the Handles in a pull request; the API endpoint needs the operators' token. Built and tested against a fake Handle server; **waiting for a SURF prefix and credentials** to test against the real service | catalogue | ◐ |
 
 ## F. Architecture and deployment
 
@@ -153,10 +153,11 @@ marked done here.
 | 15 Dec | A1 | [spii-1b-principles-alignment-tool#87](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/87), [spii-3b-toolbox-shared-tools#11](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/11), [eosc-services-catalog#25](https://github.com/surf-ori/eosc-services-catalog/pull/25) |
 | 15 Dec | C1–C5 (guidelines draft 0.4) | [spii-3a-capabilities-interoperability#27](https://github.com/surf-ori/spii-3a-capabilities-interoperability/pull/27), [#28](https://github.com/surf-ori/spii-3a-capabilities-interoperability/pull/28) |
 | 15 Dec | A2 (form in 3B) | [spii-3b-toolbox-shared-tools#12](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/12), [#13](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/13), [spii-design-system#21](https://github.com/surf-ori/spii-design-system/pull/21), [spii-2b-infrastructure-mapping#9](https://github.com/surf-ori/spii-2b-infrastructure-mapping/pull/9), [#10](https://github.com/surf-ori/spii-2b-infrastructure-mapping/pull/10) |
+| 16 Dec | A3, E1, E2 (files for /.well-known/, PID field, minting) | [eosc-services-catalog#26](https://github.com/surf-ori/eosc-services-catalog/pull/26) |
 
 ## Decisions needed
 
-- **E2:** which PID service mints service PIDs, and under whose account.
+- **E2:** decided: SURF's PID service (Handle, ePIC), with PIDINST as the guide for the metadata. Still needed: a prefix and the credentials (as repository secrets `PID_API`, `PID_PREFIX`, `PID_USER`, `PID_PASSWORD` of the catalogue, and `PID_MINT_TOKEN` where the API runs). SURF's implementation page on the servicedesk wiki could not be read here (it blocks automated visitors), so the details of SURF's API (address, authentication) are to be confirmed against it.
 - **C3:** which "(under discussion)" passages are settled.
 - **Hosting:** where Ivar's team runs the two backends (until then, the sites stay on GitHub Pages and
   the backends run nowhere public yet).
