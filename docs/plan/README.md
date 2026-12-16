@@ -100,7 +100,7 @@ table by table (python-docx), then checked against `guidelines/draft.md` in the 
 
 | # | Step | Repository | Status |
 |---|---|---|---|
-| D1 | The Sankey (alluvial) diagram in the 2A explorer starts with the three research phases **before · during · after** (the taxonomy's existing grouping of the stages), then the lifecycles | 2A | ☐ |
+| D1 | The Sankey (alluvial) diagram in the 2A explorer starts with the three research phases **before · during · after** (the taxonomy's existing grouping of the stages), then the lifecycles | 2A | ☑ |
 
 ## E. PIDs for services
 
@@ -117,17 +117,22 @@ table by table (python-docx), then checked against `guidelines/draft.md` in the 
 (static files) and, where it has one, its backend in its own folder and its own container. A separate
 repository per backend would mean versions that must move in lockstep, for no gain at this size.
 
+**Decided 16 Dec: one UI for providers, on the principles UI (1B) as its base.** One code base for the
+app; the catalogue stays a component of its own repository (embedded); the 1B, 2B and 3B addresses stay
+as entrances; the backends stay separate.
+
 | Repository | UI | Backend |
 |---|---|---|
-| `eosc-services-catalog` | the catalogue app (one code, two jackets: SURF and SPII) | catalogue API (`api/`, FastAPI): catalogue, scrape, PID minting; the weekly walk |
-| `spii-2b-infrastructure-mapping` | the SPII jacket, the start page | — (uses the catalogue API) |
-| `spii-1b-principles-alignment-tool` | the principles alignment | — |
-| `spii-3b-toolbox-shared-tools` | the interoperability assessment | checks API (new: a small FastAPI wrapper around `spii_check`, for the checks a browser cannot do) |
+| `eosc-services-catalog` | the catalogue component (`app/`): in the SURF jacket, the SPII 2B jacket, and embedded in the one app (`window.CATALOGUE.embed`) | catalogue API (`api/`, FastAPI): catalogue, scrape, PID minting; the weekly walk |
+| `spii-1b-principles-alignment-tool` | **the one app**: Overview = the catalogue; + Add infrastructure = the providers' three steps; per infrastructure Describe (the catalogue's form), Principles, Interoperability (3B's guidelines and checks) | — |
+| `spii-3b-toolbox-shared-tools` | the one app in its 3B jacket (opens on Interoperability); the weekly checks page (`checks/`); the guidelines as a framework file; `checker.js` | checks API (new: a small FastAPI wrapper around `spii_check`, for the checks a browser cannot do) |
+| `spii-2b-infrastructure-mapping` | the catalogue in the SPII jacket, for researchers; its provider links open the one app | — (uses the catalogue API) |
 | `spii-design-system` | shared look, journey bar, export/import | — |
 | `spii-3a-…`, `spii-2a-…`, `spii-1a-…` | guidelines, taxonomy, principles (content) | — |
 
 | # | Step | Repository | Status |
 |---|---|---|---|
+| F0 | **One UI** (decided 16 Dec): the 1B app with the catalogue as its Overview, "+ Add infrastructure" with the providers' three steps, tabs only for the infrastructures opened there, and per infrastructure the steps Describe, Principles and Interoperability (the framework follows the step) | catalogue, 1B, 3B, 2B, overview | ☑ |
 | F1 | The checks API: `POST /api/check {address}` returns the same report as the command line; same safety rules (public addresses only) | 3B | ☐ |
 | F2 | A `Dockerfile` for each backend and one `compose.yaml` that runs both | catalogue, 3B, overview | ☐ |
 | F3 | **Deployment guide for Ivar's team** (`docs/deploy/`): what runs where, the static sites, the two containers, settings (allowed origins, PID account), health checks, updating | overview | ☐ |
@@ -156,6 +161,9 @@ marked done here.
 | 16 Dec | A3, E1, E2 (files for /.well-known/, PID field, minting) | [eosc-services-catalog#26](https://github.com/surf-ori/eosc-services-catalog/pull/26) |
 | 16 Dec | B1, B2, B6 (Start here, the providers' route, the GORC mapping) | [spii-design-system#22](https://github.com/surf-ori/spii-design-system/pull/22), [spii-2b-infrastructure-mapping#11](https://github.com/surf-ori/spii-2b-infrastructure-mapping/pull/11), [spii-overview#28](https://github.com/surf-ori/spii-overview/pull/28) |
 | 16 Dec | B3, B4, B5 (wheel views, filters, levels per service) | [eosc-services-catalog#27](https://github.com/surf-ori/eosc-services-catalog/pull/27) |
+| 16 Dec | Feedback on the journey: three steps, a bar that stays, the next step after saving; 3B = the assessment tool with the guidelines | [spii-design-system#23](https://github.com/surf-ori/spii-design-system/pull/23), [eosc-services-catalog#28](https://github.com/surf-ori/eosc-services-catalog/pull/28), [spii-2b-infrastructure-mapping#12](https://github.com/surf-ori/spii-2b-infrastructure-mapping/pull/12), [spii-1b-principles-alignment-tool#88](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/88), [spii-3b-toolbox-shared-tools#14](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/14) |
+| 16 Dec | D1 (Sankey starts with before · during · after) | [spii-2a-landscape-researcher-journey#22](https://github.com/surf-ori/spii-2a-landscape-researcher-journey/pull/22) |
+| 16 Dec | F0 (one UI) | [eosc-services-catalog#29](https://github.com/surf-ori/eosc-services-catalog/pull/29), [spii-1b-principles-alignment-tool#89](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/89), [spii-3b-toolbox-shared-tools#15](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/15), [spii-2b-infrastructure-mapping#13](https://github.com/surf-ori/spii-2b-infrastructure-mapping/pull/13), this repository's start card |
 
 ## Decisions needed
 

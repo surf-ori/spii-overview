@@ -164,7 +164,7 @@ assert.ok(html.includes('<main>') || html.includes('<main '), 'page must have a 
 assert.ok(/<section id="start"[^>]*>[\s\S]*?<\/section>/.test(html), 'page must have the Start here section');
 const start = html.match(/<section id="start"[^>]*>([\s\S]*?)<\/section>/)[1];
 assert.ok(start.includes('href="https://surf-ori.github.io/spii-2b-infrastructure-mapping/">Find services<'), 'Start here must link researchers to the 2B service catalogue');
-assert.ok(start.includes('href="https://surf-ori.github.io/spii-2b-infrastructure-mapping/providers/">I provide an infrastructure<'), 'Start here must link providers to their route');
+assert.ok(start.includes('href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/#add">I provide an infrastructure<'), 'Start here must link providers to their route: the one app');
 assert.ok(start.includes('https://surf-ori.github.io/spii-1b-principles-alignment-tool/'), 'Start here must point those who come for 1B straight there');
 assert.ok(existsSync(new URL('./assets/start-catalogue.webp', import.meta.url)), 'the Start here picture must be in assets/');
 assert.ok(html.indexOf('id="start"') < html.indexOf('id="deliverables"'), 'Start here must come before the deliverables');
