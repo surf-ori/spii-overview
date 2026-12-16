@@ -163,7 +163,7 @@ assert.ok(html.includes('<main>') || html.includes('<main '), 'page must have a 
 // Start here (feedback 16 December 2026): the way in, through the 2B service catalogue, for researchers and providers
 assert.ok(/<section id="start"[^>]*>[\s\S]*?<\/section>/.test(html), 'page must have the Start here section');
 const start = html.match(/<section id="start"[^>]*>([\s\S]*?)<\/section>/)[1];
-assert.ok(start.includes('href="https://surf-ori.github.io/spii-2b-infrastructure-mapping/">Find services<'), 'Start here must link researchers to the 2B service catalogue');
+assert.ok(start.includes('href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/">Find services<') && start.includes('class="start-pic" href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/"'), 'Start here must link to the service catalogue in the one app (its Overview)');
 assert.ok(start.includes('href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/#add">I provide an infrastructure<'), 'Start here must link providers to their route: the one app');
 assert.ok(start.includes('https://surf-ori.github.io/spii-1b-principles-alignment-tool/'), 'Start here must point those who come for 1B straight there');
 assert.ok(existsSync(new URL('./assets/start-catalogue.webp', import.meta.url)), 'the Start here picture must be in assets/');
