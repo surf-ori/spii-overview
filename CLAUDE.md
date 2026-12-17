@@ -28,7 +28,7 @@ item directly above it in row 1.
 Reference Model:  1a Values and Principles      2a Landscape of Open Science      3a Practical Interoperability
                                                    infrastructures                   Guidelines
 Tools:            1b Principles Alignment        2b Mapping of Infrastructures &   3b Interoperability
-                     Assessment Tool                Infrastructure development        Assessment Tool
+                     Self-Assessment Tool           Infrastructure development        Assessment Tool
                      (tool for 1a)                  projects (tool for 2a)            (tool for 3a)
 ```
 

@@ -302,6 +302,12 @@
     color:var(--text-muted);
     max-width:70ch;
   }
+  /* Way of working and About: folded, the heading stays (opened when the address points to them) */
+  details.fold > summary { list-style: none; cursor: pointer; }
+  details.fold > summary::-webkit-details-marker { display: none; }
+  details.fold > summary h2::after { content: " ▸"; color: var(--text-muted); font-size: .7em; }
+  details.fold[open] > summary h2::after { content: " ▾"; }
+  .hero-links { margin-top: 12px; font-size: 15px; }
 </style>
 </head>
 <body>
@@ -322,9 +328,10 @@
     <p class="hero-sub">Six deliverables, one reference model. A shared framework, and the tools that put it into practice.</p>
     <p class="ai-disclosure">AI-assisted: parts of this page were drafted with AI (Claude) and reviewed by the SPII team.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#deliverables">View the deliverables</a>
-      <a class="btn btn-secondary" href="#about">Read the background</a>
+      <a class="btn btn-primary" href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/">Find services</a>
+      <a class="btn btn-secondary" href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/#add">I provide an infrastructure</a>
     </div>
+    <p class="hero-links"><a href="#deliverables">View the deliverables</a> · <a href="#about">Read the background</a></p>
   </div>
   <div class="hero-diagram">
     <svg viewBox="0 0 320 260" width="100%" role="group" aria-label="The six SPII deliverables: hover or focus a hexagon, click to open it">
@@ -340,7 +347,7 @@
           <polygon points="80,45 97,58 97,82 80,95 63,82 63,58" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
           <g class="picto" transform="translate(80 70) scale(0.62)" fill="none" stroke="#fff" stroke-width="3.54839" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -18V16M-10 16H10M-17 -11H17M-17 -11L-22 3M-17 -11L-12 3M17 -11L12 3M17 -11L22 3"/><path d="M-22 3H-12A5 4 0 0 1 -22 3ZM12 3H22A5 4 0 0 1 12 3Z"/><circle cx="0" cy="-18" r="2.2"/></g>
         </a>
-        <a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/" style="--c:#52247D" aria-label="1B Principles Alignment Assessment Tool: Check how far an infrastructure component follows the shared principles."><title>1B Principles Alignment Assessment Tool: Check how far an infrastructure component follows the shared principles.</title>
+        <a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/" style="--c:#52247D" aria-label="1B Principles Alignment Self-Assessment Tool: Check how far an infrastructure component follows the shared principles."><title>1B Principles Alignment Self-Assessment Tool: Check how far an infrastructure component follows the shared principles.</title>
           <polygon points="80,155 97,168 97,192 80,205 63,192 63,168" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.5"/>
           <g class="picto" transform="translate(80 180) scale(0.62)" fill="none" stroke="#fff" stroke-width="3.54839" stroke-linecap="round" stroke-linejoin="round"><path d="M-18 8A18 18 0 0 1 18 8"/><path d="M-12.7 -4.7L-10 -2.6M0 -10V-6.5M12.7 -4.7L10 -2.6"/><path d="M0 8L9 -4"/><circle cx="0" cy="8" r="2.6"/></g>
         </a>
@@ -428,32 +435,41 @@
 </section>
 
 <section id="way-of-working" class="wrap">
-  <div class="section-head">
-    <h2>Way of working</h2>
-    <p>Feedback on every deliverable is collected in the open, on GitHub, and every outcome stays visible.</p>
-  </div>
+  <details class="fold">
+  <summary class="section-head"><h2>Way of working</h2>
+    <p>Feedback on every deliverable is collected in the open, on GitHub, and every outcome stays visible.</p></summary>
+  <div>
   <p class="about-body">Each of the six deliverables has its own repository and issue tracker. Anyone, a researcher, an institution, or an infrastructure provider, can open an issue against a deliverable: a correction, a gap, or a proposal. The issue template asks for your name, organisation, role, and which infrastructure you represent, so the origin of the feedback is clear alongside its content.</p>
   <p class="about-body">A curator reviews incoming issues for each deliverable. The curator checks feedback against that deliverable's scope, decides whether it is incorporated, and records the outcome directly on the issue (accepted, rejected, or already covered) with a short rationale before closing it. Nothing is handled silently: an issue's status and the reasoning behind it stay visible in the tracker, so the deliverables stay a community effort in practice, not only in name. Who curates each deliverable will be published here once assigned.</p>
   <ul class="tracker-list">
     <li><a href="https://github.com/surf-ori/spii-1a-values-and-principles/issues" target="_blank" rel="noopener">1A: Values and Principles tracker</a></li>
-    <li><a href="https://github.com/surf-ori/spii-1b-principles-alignment-tool/issues" target="_blank" rel="noopener">1B: Principles Alignment Assessment Tool tracker</a></li>
+    <li><a href="https://github.com/surf-ori/spii-1b-principles-alignment-tool/issues" target="_blank" rel="noopener">1B: Principles Alignment Self-Assessment Tool tracker</a></li>
     <li><a href="https://github.com/surf-ori/spii-2a-landscape-researcher-journey/issues" target="_blank" rel="noopener">2A: Landscape of Open Science infrastructures tracker</a></li>
     <li><a href="https://github.com/surf-ori/spii-2b-infrastructure-mapping/issues" target="_blank" rel="noopener">2B: Mapping of Infrastructures &amp; Infrastructure development projects tracker</a></li>
     <li><a href="https://github.com/surf-ori/spii-3a-capabilities-interoperability/issues" target="_blank" rel="noopener">3A: Practical Interoperability Guidelines tracker</a></li>
     <li><a href="https://github.com/surf-ori/spii-3b-toolbox-shared-tools/issues" target="_blank" rel="noopener">3B: Interoperability Assessment Tool tracker</a></li>
   </ul>
+  </div>
+  </details>
 </section>
 
 <section id="about" class="wrap">
-  <div class="section-head">
-    <h2>About SPII</h2>
+  <details class="fold">
+  <summary class="section-head"><h2>About SPII</h2></summary>
+  <div>
     <p class="about-body">SPII, the Strategic Plan for Integrated Open Science Infrastructure, develops a plan for a coherent and connected Open Science infrastructure that supports researchers and institutions in practicing Open Science. The current Dutch landscape is fragmented: many universities, universities of applied sciences and national service providers are independently building parts of an Open Science infrastructure. SPII's response is a reference model, a broadly supported framework that describes the functions and relationships an infrastructure needs, while leaving room for each component's own implementation choices.</p>
     <p class="about-body">The reference model itself is the combination of the three deliverables in the top row below: Values and Principles, Landscape of Open Science infrastructures, and Practical Interoperability Guidelines. Together they let the operator of an infrastructure component check where it stands: (1) how far it practices Open Science, (2) where it fits in the wider landscape, and (3) how interoperable it is with other Open Science infrastructures. Each of the three is paired with a tool, in the bottom row, that puts it into practice, such as the Principles Alignment Assessment Tool for Values and Principles.</p>
     <p class="about-body">Building on POSI. In September 2026 SPII's principles subgroup proposed presenting the SPII principles as an extension of the Principles of Open Scholarly Infrastructure (POSI), which applicants to Open Science NL's infrastructure call will be asked to consider and which infrastructures internationally are adopting. On October 1, 2026, the values and principles working group decided: POSI v2.0 is the official assessment framework in the <a href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/#posi" target="_blank" rel="noopener">Principles Alignment Assessment Tool</a>. The draft that merges POSI with the SPII principles POSI does not cover and adds a four-level maturity scale, POSI+SPII merged v0.5, will be shown to and discussed with POSI's authors and the wider POSI community. It needs careful review there, with the aim of a mandate for POSI to adopt it officially, on a global scale. The overlap analysis and the proposal are on the <a href="https://surf-ori.github.io/spii-1a-values-and-principles/#posi-spii" target="_blank" rel="noopener">Values and Principles</a> page.</p>
     <p class="source-note">Source: Towards a reference model for an open science infrastructure (SPII, version 20-07-2026).</p>
   </div>
+  </details>
 </section>
 </main>
+<script>
+  // a link to #way-of-working or #about opens the folded section
+  (function () { function openIt() { var t = location.hash && document.getElementById(location.hash.slice(1)); var d = t && t.querySelector("details.fold"); if (d) d.open = true; }
+    openIt(); window.addEventListener("hashchange", openIt); })();
+</script>
 <script>
 /* GORC elements per deliverable, from the SPII design system (spii-deliverables.json, deliverables[].gorc): on each card and in the section #gorc */
 (function () {
