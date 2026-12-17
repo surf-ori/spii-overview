@@ -143,30 +143,30 @@ Source: *Feedback Tool December 2026* (user feedback on the assessment tool, 16 
 **reflective self-assessment**, not a score: less quantification, fewer options by default, and a page that
 explains itself. "Simple mode" is the default; "expert mode" (a toggle in Settings) shows what only some need.
 
-**Status (17 Dec):** G1–G20 are built and tested (1B: 390 checks, 3B, 2B and the catalogue's tests pass), on the branches `feedback-dec` (1B, 3B, 2B) and `app-simple` (catalogue); ◐ until they are merged and checked live.
+**Status (17 Dec):** G1–G20 are merged and checked live (1B: 390 checks; 3B, 2B and the catalogue's tests pass; in the browser on the live sites: the landing in 1B, 3B and 2B, the introduction and its link, simple and expert mode, the reflection, the scale switch, the progress, the folded summaries, × on a tab, the Overview's detail with *Edit a copy*, the name while typing; no horizontal scroll at phone width). Not checked: the link to the POSI adopters' page, as this session's network does not allow that host. G21 waits for the choice of suggestions.
 
 | # | Step | Repository | Status |
 |---|---|---|---|
-| G1 | **Name:** "Principles Alignment Self-Assessment Tool" (title, bar, README) | 1B | ◐ |
-| G2 | **Landing:** the 1B address opens the assessment itself (the Principles step of *Your infrastructure*), not the Overview; 3B's address its Interoperability step; `#overview` stays the catalogue | 1B | ◐ |
-| G3 | **"Your infrastructure"** instead of "Unnamed infrastructure" (tab, step bar, dialogs) | 1B | ◐ |
-| G4 | **Introduction to POSI** at the top of the Principles step, before the name: the four paragraphs of the feedback, verbatim, with the link to [POSI Adopters](https://openscholarlyinfrastructure.org/adopters/) | 1B | ◐ |
-| G5 | **Saving:** the work is saved automatically in this browser as you type (as before); a visible "Saved in this browser" next to the progress, and a **Save** button left of *Next step* with the Export menu | 1B | ◐ |
-| G6 | **Research activities:** title "Which research activities does your infrastructure support?"; no "Map it on …", no MaLDReTH or "SPII addition" headers: one row of buttons, *Assessment* among them; hover shows only the definition; MaLDReTH credited in the (i) | 1B | ◐ |
-| G7 | **Less quantification:** "Alignment summary" and "Alignment per principle" move below *Next step*, folded by default; the summary is a stacked bar per section with the number of answers per level, N/A and not answered (only with a scale); no percentages on the assessment page | 1B | ◐ |
-| G8 | **Per principle:** the reflection box right under the levels, **required**, with the instruction text of the feedback and room to write; *Ideas to improve* and *Examples* under it | 1B | ◐ |
-| G9 | **No generated questions** under the principles' titles (they are not POSI's) | 1B | ◐ |
-| G10 | **No stars** (what matters goes into the reflection) | 1B | ◐ |
-| G11 | **No OpenAIRE/OpenAlex/HAL examples** to load (they show percentages); the introduction points to the POSI adopters' reports | 1B | ◐ |
-| G12 | **Simple and expert mode** (Settings; simple by default). Simple: no Import, no Customise frameworks in the bar; Export only *Save to Word* and *Send to share*; no *+ Add assessment*; the frameworks dialog shows the catalogue only | 1B | ◐ |
-| G13 | **No tour button** (it shows old pages); a new tour is to be designed (decision below) | 1B | ◐ |
-| G14 | **× on an infrastructure's tab** closes it from the bar (its work stays in this browser); closed ones can be opened again or deleted from *+ Add infrastructure* | 1B | ◐ |
-| G15 | **Frameworks dialog:** "About" as plain text (links shown as links) instead of "About (HTML)"; the scale in simple mode: colour and label only, reorder and remove (icons, numbers and options in expert mode); changing principles only in expert mode | 1B | ◐ |
-| G16 | **Scale on or off** per assessment, a switch next to *Assessment framework*: off by default for the principles (a reflective exercise), on for interoperability (the checks fill it in); all reflections required either way | 1B | ◐ |
-| G17 | **Progress bar** in the step bar: the required fields done per principle (the reflection, and the level when the scale is on) of the step's framework | 1B | ◐ |
-| G18 | **Overview (the catalogue in the app):** no "Your infrastructures, compared"; a service's detail without the assessment rows, Export, Edit, Duplicate and "Assess this infrastructure", with **Edit a copy** between *Visit* and *Close* (a copy "Copy of …" as a new infrastructure, in Describe); no "The wheel shows" | catalogue, 1B | ◐ |
-| G19 | **Describe:** changing the name changes the tab and the address at once | catalogue, 1B | ◐ |
-| G20 | **2B's address** lands on the app's *+ Add infrastructure* (`spii-1b-principles-alignment-tool/#add`) | 2B | ◐ |
+| G1 | **Name:** "Principles Alignment Self-Assessment Tool" (title, bar, README) | 1B | ☑ |
+| G2 | **Landing:** the 1B address opens the assessment itself (the Principles step of *Your infrastructure*), not the Overview; 3B's address its Interoperability step; `#overview` stays the catalogue | 1B | ☑ |
+| G3 | **"Your infrastructure"** instead of "Unnamed infrastructure" (tab, step bar, dialogs) | 1B | ☑ |
+| G4 | **Introduction to POSI** at the top of the Principles step, before the name: the four paragraphs of the feedback, verbatim, with the link to [POSI Adopters](https://openscholarlyinfrastructure.org/adopters/) | 1B | ☑ |
+| G5 | **Saving:** the work is saved automatically in this browser as you type (as before); a visible "Saved in this browser" next to the progress, and a **Save** button left of *Next step* with the Export menu | 1B | ☑ |
+| G6 | **Research activities:** title "Which research activities does your infrastructure support?"; no "Map it on …", no MaLDReTH or "SPII addition" headers: one row of buttons, *Assessment* among them; hover shows only the definition; MaLDReTH credited in the (i) | 1B | ☑ |
+| G7 | **Less quantification:** "Alignment summary" and "Alignment per principle" move below *Next step*, folded by default; the summary is a stacked bar per section with the number of answers per level, N/A and not answered (only with a scale); no percentages on the assessment page | 1B | ☑ |
+| G8 | **Per principle:** the reflection box right under the levels, **required**, with the instruction text of the feedback and room to write; *Ideas to improve* and *Examples* under it | 1B | ☑ |
+| G9 | **No generated questions** under the principles' titles (they are not POSI's) | 1B | ☑ |
+| G10 | **No stars** (what matters goes into the reflection) | 1B | ☑ |
+| G11 | **No OpenAIRE/OpenAlex/HAL examples** to load (they show percentages); the introduction points to the POSI adopters' reports | 1B | ☑ |
+| G12 | **Simple and expert mode** (Settings; simple by default). Simple: no Import, no Customise frameworks in the bar; Export only *Save to Word* and *Send to share*; no *+ Add assessment*; the frameworks dialog shows the catalogue only | 1B | ☑ |
+| G13 | **No tour button** (it shows old pages); a new tour is to be designed (decision below) | 1B | ☑ |
+| G14 | **× on an infrastructure's tab** closes it from the bar (its work stays in this browser); closed ones can be opened again or deleted from *+ Add infrastructure* | 1B | ☑ |
+| G15 | **Frameworks dialog:** "About" as plain text (links shown as links) instead of "About (HTML)"; the scale in simple mode: colour and label only, reorder and remove (icons, numbers and options in expert mode); changing principles only in expert mode | 1B | ☑ |
+| G16 | **Scale on or off** per assessment, a switch next to *Assessment framework*: off by default for the principles (a reflective exercise), on for interoperability (the checks fill it in); all reflections required either way | 1B | ☑ |
+| G17 | **Progress bar** in the step bar: the required fields done per principle (the reflection, and the level when the scale is on) of the step's framework | 1B | ☑ |
+| G18 | **Overview (the catalogue in the app):** no "Your infrastructures, compared"; a service's detail without the assessment rows, Export, Edit, Duplicate and "Assess this infrastructure", with **Edit a copy** between *Visit* and *Close* (a copy "Copy of …" as a new infrastructure, in Describe); no "The wheel shows" | catalogue, 1B | ☑ |
+| G19 | **Describe:** changing the name changes the tab and the address at once | catalogue, 1B | ☑ |
+| G20 | **2B's address** lands on the app's *+ Add infrastructure* (`spii-1b-principles-alignment-tool/#add`) | 2B | ☑ |
 | G21 | **Review of the website** for a simple, clean, self-explaining UI (the deliverable pages are text-heavy): suggestions follow in this section, after G1–G20 | overview | ◐ |
 
 **Suggestions for the website (G21).** Measured on 17 December: the overview page has about 1,200 words, 1A about 11,000, the 2A explorer about 4,100, the 3A guidelines about 11,500 (a document, so that is fair), 3A's home 470 and 2A's home 320.
@@ -218,6 +218,7 @@ marked done here.
 | 16 Dec | UX of the one app (round 1): a next-step button, one description for Describe and the assessments, Assessment date and Filled in by, a fixed assessment framework per step, + Add assessment, What to do | [spii-1b-principles-alignment-tool#90](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/90), [eosc-services-catalog#30](https://github.com/surf-ori/eosc-services-catalog/pull/30) |
 | 16 Dec | UX of the one app (round 2): one Export (the joint summary), the service detail with one row and one button per assessment, Interoperability starting from the weekly check, achievements and badges, Finish back to the service with confetti and a dialog to save and propose for review; Start here opens the one app | [eosc-services-catalog#31](https://github.com/surf-ori/eosc-services-catalog/pull/31), [spii-1b-principles-alignment-tool#91](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/91), [spii-2b-infrastructure-mapping#14](https://github.com/surf-ori/spii-2b-infrastructure-mapping/pull/14), this repository's start card |
 | 17 Dec | F1, F2, F3 (checks API, containers, compose, deployment guide); the providers' heading "a connected Open Science ecosystem" | [spii-3b-toolbox-shared-tools#16](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/16), [eosc-services-catalog#33](https://github.com/surf-ori/eosc-services-catalog/pull/33), [spii-1b-principles-alignment-tool#94](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/94), [#93](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/93), [spii-2b-infrastructure-mapping#15](https://github.com/surf-ori/spii-2b-infrastructure-mapping/pull/15), this repository's `deploy/` and `docs/deploy/` |
+| 17 Dec | G (the principles self-assessment, feedback round of 16 Dec) | [spii-overview#34](https://github.com/surf-ori/spii-overview/pull/34), [eosc-services-catalog#34](https://github.com/surf-ori/eosc-services-catalog/pull/34), [spii-1b-principles-alignment-tool#95](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/95), [spii-3b-toolbox-shared-tools#17](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/17), [spii-2b-infrastructure-mapping#16](https://github.com/surf-ori/spii-2b-infrastructure-mapping/pull/16) |
 
 ## Decisions needed
 
