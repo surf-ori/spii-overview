@@ -71,6 +71,9 @@ assigned per deliverable — see `TODO.md`.
 - `index.html` — the published overview page (GitHub Pages)
 - `test-index.mjs` — check script for `index.html` (run via `node test-index.mjs`)
 - `docs/superpowers/` — design spec and implementation plan for `index.html`
+- `docs/plan/` — the plan of December 2026 (two routes, two assessments, one app), with its progress
+- `docs/deploy/` — how SPII's two backends (the catalogue API and the checks API) are deployed
+- `deploy/` — a Docker Compose file that runs both behind one address
 
 ## License
 
