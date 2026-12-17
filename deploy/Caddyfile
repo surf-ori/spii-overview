@@ -1,0 +1,11 @@
+# One address for SPII's two backends (deploy/compose.yaml). In production replace ":80" by the host name
+# (e.g. services.eosc.nl) and publish 443 too, so Caddy gets and renews the certificate; or put your own ingress in front.
+:80 {
+	encode gzip
+	handle /api/check* {
+		reverse_proxy checks:8000
+	}
+	handle {
+		reverse_proxy catalogue:8000
+	}
+}

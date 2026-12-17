@@ -49,7 +49,7 @@ Each tool does one thing:
 | A1.2 | 1B no longer takes the interoperability framework (a link with it gets a message pointing to 3B); 3B and the catalogue no longer send it | 1B, 3B, catalogue | ☑ |
 | A1.3 | Answers already given in 1B on interoperability stay saved and are taken over by 3B's form (nothing is lost) | 1B, 3B | ☑ |
 | A2.1 | The interoperability assessment form in 3B: an answer and a note per recommendation, grouped Part B (research objects) and Part C (the service) with their GORC elements, saved as you go, in the joint summary (Word, PDF, Markdown, JSON) and back on import | 3B, design system | ☑ |
-| A2.2 | **Run the checks and fill in the answers** (in the browser) and **Fill in the answers from this report**; a person's own answer is never overwritten. Through the checks API (F1) for what a browser may not read: still to do | 3B | ◐ |
+| A2.2 | **Run the checks and fill in the answers** (in the browser) and **Fill in the answers from this report**; a person's own answer is never overwritten. Through the checks API (F1) for what a browser may not read: the app asks it first and falls back to the browser; **waits for the API to be hosted** | 3B, 1B | ◐ |
 | A2.3 | For each recommendation, **What to do**: the concrete steps from the guidelines (`improvementAction` in `spii-interop-v0.4.json`), shown in the form | 3A, 3B | ☑ |
 | A3 | From the service description form, **the files for the provider's server**: `/.well-known/api-catalog` (RFC 9727 Link Set), the service description it points to, `/.well-known/security.txt`, the `<link>` lines for the home page and the server settings (content type, CORS). The form takes the interfaces (API, OpenAPI description, documentation), MCP server and data contracts. The SPII 3B check finds G1.1, G1.2, G1.4, G1.7 and G1.8 valid on the generated files | catalogue | ☑ |
 
@@ -133,9 +133,9 @@ as entrances; the backends stay separate.
 | # | Step | Repository | Status |
 |---|---|---|---|
 | F0 | **One UI** (decided 16 Dec): the 1B app with the catalogue as its Overview, "+ Add infrastructure" with the providers' three steps, tabs only for the infrastructures opened there, and per infrastructure the steps Describe, Principles and Interoperability (the framework follows the step) | catalogue, 1B, 3B, 2B, overview | ☑ |
-| F1 | The checks API: `POST /api/check {address}` returns the same report as the command line; same safety rules (public addresses only) | 3B | ☐ |
-| F2 | A `Dockerfile` for each backend and one `compose.yaml` that runs both | catalogue, 3B, overview | ☐ |
-| F3 | **Deployment guide for Ivar's team** (`docs/deploy/`): what runs where, the static sites, the two containers, settings (allowed origins, PID account), health checks, updating | overview | ☐ |
+| F1 | The checks API: `POST /api/check {address, service}` returns the same report as the weekly check; same safety rules (public addresses only), with time, request, parallel and per-client limits; the app asks it first. Built, tested and checked end to end in a local container; **not hosted yet** (see the deployment guide) | 3B, 1B | ◐ |
+| F2 | A `Dockerfile` for each backend (built and tested in their workflows) and one [`deploy/compose.yaml`](../../deploy/compose.yaml) that runs both behind one address; built from `main` and checked locally | catalogue, 3B, overview | ☑ |
+| F3 | **Deployment guide for Ivar's team**: [`docs/deploy/`](../deploy/README.md): what runs where, the two containers, settings (allowed origins, PID account), security (the egress rule), updating, checking a deployment, the decisions left | overview | ☑ |
 
 ## Order of work
 
@@ -166,10 +166,10 @@ marked done here.
 | 16 Dec | F0 (one UI) | [eosc-services-catalog#29](https://github.com/surf-ori/eosc-services-catalog/pull/29), [spii-1b-principles-alignment-tool#89](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/89), [spii-3b-toolbox-shared-tools#15](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/15), [spii-2b-infrastructure-mapping#13](https://github.com/surf-ori/spii-2b-infrastructure-mapping/pull/13), this repository's start card |
 | 16 Dec | UX of the one app (round 1): a next-step button, one description for Describe and the assessments, Assessment date and Filled in by, a fixed assessment framework per step, + Add assessment, What to do | [spii-1b-principles-alignment-tool#90](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/90), [eosc-services-catalog#30](https://github.com/surf-ori/eosc-services-catalog/pull/30) |
 | 16 Dec | UX of the one app (round 2): one Export (the joint summary), the service detail with one row and one button per assessment, Interoperability starting from the weekly check, achievements and badges, Finish back to the service with confetti and a dialog to save and propose for review; Start here opens the one app | [eosc-services-catalog#31](https://github.com/surf-ori/eosc-services-catalog/pull/31), [spii-1b-principles-alignment-tool#91](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/91), [spii-2b-infrastructure-mapping#14](https://github.com/surf-ori/spii-2b-infrastructure-mapping/pull/14), this repository's start card |
+| 17 Dec | F1, F2, F3 (checks API, containers, compose, deployment guide); the providers' heading "a connected Open Science ecosystem" | [spii-3b-toolbox-shared-tools#16](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/16), [eosc-services-catalog#33](https://github.com/surf-ori/eosc-services-catalog/pull/33), [spii-1b-principles-alignment-tool#94](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/94), [#93](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/93), [spii-2b-infrastructure-mapping#15](https://github.com/surf-ori/spii-2b-infrastructure-mapping/pull/15), this repository's `deploy/` and `docs/deploy/` |
 
 ## Decisions needed
 
 - **E2:** decided: SURF's PID service (Handle, ePIC), with PIDINST as the guide for the metadata. Still needed: a prefix and the credentials (as repository secrets `PID_API`, `PID_PREFIX`, `PID_USER`, `PID_PASSWORD` of the catalogue, and `PID_MINT_TOKEN` where the API runs). SURF's implementation page on the servicedesk wiki could not be read here (it blocks automated visitors), so the details of SURF's API (address, authentication) are to be confirmed against it.
 - **C3:** which "(under discussion)" passages are settled.
-- **Hosting:** where Ivar's team runs the two backends (until then, the sites stay on GitHub Pages and
-  the backends run nowhere public yet).
+- **Hosting:** where Ivar's team runs the two backends, under which host name (`services.eosc.nl` is assumed), with the egress rule for the checks API: see [the deployment guide](../deploy/README.md#decisions-for-the-team-that-runs-it). Until then, the sites stay on GitHub Pages and the backends run nowhere public yet.

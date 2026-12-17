@@ -1,0 +1,39 @@
+# SPII's two backends behind one address, for a test or a small server. See docs/deploy/README.md.
+#
+#   cd deploy && cp env.example .env   # fill in what you need (all optional)
+#   docker compose up -d --build
+#   curl localhost:8080/healthz ; curl localhost:8080/api/check
+#
+# The images are built from the repositories' main branches. In production, put TLS in front (your own ingress, or
+# replace the proxy's ":80" by the host name to let Caddy get a certificate) and see the guide's security section.
+name: spii
+
+services:
+  catalogue:  # the catalogue API: /api/services (EOSC EU Node), /api/catalogue, /api/scrape, /api/pid, /mcp, /.well-known/…
+    build: https://github.com/surf-ori/eosc-services-catalog.git#main
+    image: spii/eosc-catalogue-api
+    restart: unless-stopped
+    environment:  # PIDs (optional; without PID_API and PID_PREFIX minting is off)
+      PID_API: ${PID_API:-}
+      PID_PREFIX: ${PID_PREFIX:-}
+      PID_USER: ${PID_USER:-}
+      PID_PASSWORD: ${PID_PASSWORD:-}
+      PID_MINT_TOKEN: ${PID_MINT_TOKEN:-}
+
+  checks:  # SPII 3B's checks API: POST /api/check (fetches other sites, so it needs outgoing internet, see the guide)
+    build: https://github.com/surf-ori/spii-3b-toolbox-shared-tools.git#main
+    image: spii/checks-api
+    restart: unless-stopped
+    environment:
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-https://surf-ori.github.io}
+      TRUST_PROXY: "1"  # the proxy below sets X-Forwarded-For; the API is not published on a port of its own
+      CHECK_SECONDS: ${CHECK_SECONDS:-90}
+      MAX_PARALLEL: ${MAX_PARALLEL:-2}
+      PER_MINUTE: ${PER_MINUTE:-6}
+
+  proxy:  # one address: /api/check* to the checks API, everything else to the catalogue API
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["${PORT:-8080}:80"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro"]
+    depends_on: [catalogue, checks]
