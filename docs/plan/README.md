@@ -143,7 +143,7 @@ Source: *Feedback Tool December 2026* (user feedback on the assessment tool, 16 
 **reflective self-assessment**, not a score: less quantification, fewer options by default, and a page that
 explains itself. "Simple mode" is the default; "expert mode" (a toggle in Settings) shows what only some need.
 
-**Status (17 Dec):** G1–G20 are merged and checked live (1B: 390 checks; 3B, 2B and the catalogue's tests pass; in the browser on the live sites: the landing in 1B, 3B and 2B, the introduction and its link, simple and expert mode, the reflection, the scale switch, the progress, the folded summaries, × on a tab, the Overview's detail with *Edit a copy*, the name while typing; no horizontal scroll at phone width). Not checked: the link to the POSI adopters' page, as this session's network does not allow that host. G21 waits for the choice of suggestions.
+**Status (17 Dec):** G1–G20 are merged and checked live (1B: 390 checks; 3B, 2B and the catalogue's tests pass; in the browser on the live sites: the landing in 1B, 3B and 2B, the introduction and its link, simple and expert mode, the reflection, the scale switch, the progress, the folded summaries, × on a tab, the Overview's detail with *Edit a copy*, the name while typing; no horizontal scroll at phone width). Not checked: the link to the POSI adopters' page, as this session's network does not allow that host. G21 was taken on in full on 17 December, together with section H below.
 
 | # | Step | Repository | Status |
 |---|---|---|---|
@@ -167,7 +167,7 @@ explains itself. "Simple mode" is the default; "expert mode" (a toggle in Settin
 | G18 | **Overview (the catalogue in the app):** no "Your infrastructures, compared"; a service's detail without the assessment rows, Export, Edit, Duplicate and "Assess this infrastructure", with **Edit a copy** between *Visit* and *Close* (a copy "Copy of …" as a new infrastructure, in Describe); no "The wheel shows" | catalogue, 1B | ☑ |
 | G19 | **Describe:** changing the name changes the tab and the address at once | catalogue, 1B | ☑ |
 | G20 | **2B's address** lands on the app's *+ Add infrastructure* (`spii-1b-principles-alignment-tool/#add`) | 2B | ☑ |
-| G21 | **Review of the website** for a simple, clean, self-explaining UI (the deliverable pages are text-heavy): suggestions follow in this section, after G1–G20 | overview | ◐ |
+| G21 | **Review of the website** for a simple, clean, self-explaining UI (the deliverable pages are text-heavy): suggestions follow in this section, after G1–G20; all taken on (17 Dec), see the list below | overview | ☑ |
 
 **Suggestions for the website (G21).** Measured on 17 December: the overview page has about 1,200 words, 1A about 11,000, the 2A explorer about 4,100, the 3A guidelines about 11,500 (a document, so that is fair), 3A's home 470 and 2A's home 320.
 
@@ -178,6 +178,8 @@ explains itself. "Simple mode" is the default; "expert mode" (a toggle in Settin
 5. **Overview:** make *Start here* the hero (find services, or assess your infrastructure) and move "Way of working" and "About" lower or fold them. The deliverables-and-GORC section can be folded or moved to the design system.
 6. **Names:** use the same names everywhere (the tool is now the *Principles Alignment Self-Assessment Tool*; the nav's 2B link opens the app), and do a link and wording check after each change.
 
+**What was done (17 December):** 1 as read in the feedback: the Describe step has the shape of the assessments (H7); the uniform page footer of each deliverable is not done yet. 2: 1A is short (outcome first, about 700 words), with the story, the matrices and the sources on `archive.html`. 3: the 3A home names draft 0.4 in one line with *Read the guidelines*; the version history is section 12 of the guidelines; the guidelines open with an *At a glance* checklist. 4: the 2A explorer opens with "Where are you in your research?", its explanations folded. 5: the overview's hero has the Start here actions; Way of working and About are folded. 6: 1B is the *Principles Alignment Self-Assessment Tool* everywhere, also as the deliverable's title (design system); citations of published versions keep their title. 7: a new tour (in the app's About box, Settings, `?tour=1`).
+
 **Walking through it (choices made, say so if you want otherwise):**
 
 - G2 and G14 together: the 1B address opens the infrastructure last worked on; with none, a new *Your infrastructure*. A closed one is not deleted, so nothing is lost by a click on ×.
@@ -187,6 +189,28 @@ explains itself. "Simple mode" is the default; "expert mode" (a toggle in Settin
 - G13: the old tour is off, also through its old link (`?tour=1` from the presentation of 2 December now simply opens the tool): it showed pages that no longer exist. Its code waits for a new tour.
 - G18 is for the app (embed mode). The SURF catalogue page keeps its own Edit and Duplicate, since maintaining services is what that page is for.
 - G19, the second question of the feedback (the describe form in the same layout as the assessment): proposed as a next step (decision below), after this round.
+
+## H. Feedback of 17 December on the one app
+
+From the walk through the app (screenshots of Describe, Interoperability and the guidelines).
+
+| # | Feedback | Where | Status |
+|---|---|---|---|
+| H1 | The interoperability assessment says "Part B · Findable", but the parts mean nothing to an assessor: say what the interoperability is about. Part B is the **interoperability of the research objects in the service** (can they be found, accessed and read for reuse); Part C the **interoperability of the service** (can services talk to each other and exchange research objects). In the framework JSON and in the UI | 3B framework, app | ☑ |
+| H2 | The FAIR questions are vague: ask concretely. F2: "Which of these elements are in the records of the research objects in your service?", with the elements as choices (multiple choice) | 3B framework, app | ☑ |
+| H3 | G2.1 asks for a service description at an address: the Describe step makes exactly that JSON, but the explanation does not say so. "What to do" points to it (download, put on the server, list in the API catalogue) | 3B framework | ☑ |
+| H4 | "Files for your web server" looks like part of the form, but it is help to meet the guidelines: set it apart | catalogue | ☑ |
+| H5 | A data contract (ODCS) can be generated too, from the description and the answers on the research objects | catalogue, app | ☑ |
+| H6 | The section "Principles alignment (SPII 1B)" in Describe can go: the next-step button does that | catalogue | ☑ |
+| H7 | Describe in the shape of the assessments (G19, G21.1): at least the first part, the basic description, the same everywhere, so the values are the same in every report of an infrastructure | app, catalogue | ☑ |
+
+**Walking through it (choices made, say so if you want otherwise):**
+
+- H1: the parts are titled "Interoperability of the research objects in your service" and "Interoperability of the service", each with one line on what it asks; the sections lose "Part B ·" (Findable, Accessible, …; G1–G4 keep their code in brackets).
+- H2: every Part B recommendation (F1–IR4) has a question and choices from the lists of the guidelines, each with its level. Ticking sets the level when the scale is on: all choices of the highest level (critical, then recommended, important, useful) → Compliant; some → Making progress; none → Not compliant. "If applicable" choices (publisher, RO-Crate) do not count. A person can still choose another level. Part C stays as it is: its checks are automatic.
+- H3: "What to do" of G1.1, G1.2, G2.1, G3.1 and G3.2 ends with "In this tool: …".
+- H5: the contract follows the example in the guidelines (G3.2), ODCS v3.2.0, and validates against its JSON Schema. A property is required where the answers say the records have it; with no answers, the guidelines' minimum. It is a first version to complete (schema, servers, owner), and says so.
+- H7: the first card (name, landing page, date, filled in by, description, research activities) is one and the same in Describe and in every assessment; in Describe the catalogue's own fields for these are hidden and follow the card. The rest of the form keeps the catalogue's fields, now as numbered sections like the assessment's.
 
 ## Order of work
 
@@ -220,12 +244,12 @@ marked done here.
 | 17 Dec | F1, F2, F3 (checks API, containers, compose, deployment guide); the providers' heading "a connected Open Science ecosystem" | [spii-3b-toolbox-shared-tools#16](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/16), [eosc-services-catalog#33](https://github.com/surf-ori/eosc-services-catalog/pull/33), [spii-1b-principles-alignment-tool#94](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/94), [#93](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/93), [spii-2b-infrastructure-mapping#15](https://github.com/surf-ori/spii-2b-infrastructure-mapping/pull/15), this repository's `deploy/` and `docs/deploy/` |
 | 17 Dec | G (the principles self-assessment, feedback round of 16 Dec) | [spii-overview#34](https://github.com/surf-ori/spii-overview/pull/34), [eosc-services-catalog#34](https://github.com/surf-ori/eosc-services-catalog/pull/34), [spii-1b-principles-alignment-tool#95](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/95), [spii-3b-toolbox-shared-tools#17](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/17), [spii-2b-infrastructure-mapping#16](https://github.com/surf-ori/spii-2b-infrastructure-mapping/pull/16) |
 | 17 Dec | G4/G15 follow-up: “About this self-assessment” comes from each framework's JSON (`about`, plus `citation` for POSI), for every assessment, the interoperability one included | [spii-1b-principles-alignment-tool#96](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/96), [spii-3b-toolbox-shared-tools#18](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/18) |
+| 17 Dec | H1–H7 (interoperability parts and questions, the helper files and a first data contract, one basic card in Describe and the assessments) | [spii-3b-toolbox-shared-tools#19](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/19), [eosc-services-catalog#35](https://github.com/surf-ori/eosc-services-catalog/pull/35), [spii-1b-principles-alignment-tool#97](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/97), [spii-design-system#24](https://github.com/surf-ori/spii-design-system/pull/24) |
+| 17 Dec | G21 (website: 1A short with an archive page, 3A home and At a glance, 2A explorer, overview hero, names, a new tour) | [spii-1a-values-and-principles#4](https://github.com/surf-ori/spii-1a-values-and-principles/pull/4), [spii-3a-capabilities-interoperability#29](https://github.com/surf-ori/spii-3a-capabilities-interoperability/pull/29), [spii-2a-landscape-researcher-journey#23](https://github.com/surf-ori/spii-2a-landscape-researcher-journey/pull/23), [spii-design-system#25](https://github.com/surf-ori/spii-design-system/pull/25), [spii-1b-principles-alignment-tool#98](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/98), [#99](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/99), [eosc-services-catalog#36](https://github.com/surf-ori/eosc-services-catalog/pull/36), [spii-2b-infrastructure-mapping#17](https://github.com/surf-ori/spii-2b-infrastructure-mapping/pull/17), [spii-3b-toolbox-shared-tools#20](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/20), [spii-2a-landscape-researcher-journey#24](https://github.com/surf-ori/spii-2a-landscape-researcher-journey/pull/24), [spii-1a-values-and-principles#5](https://github.com/surf-ori/spii-1a-values-and-principles/pull/5), this repository's page |
 
 ## Decisions needed
 
-- **G (new tour):** what the new tour should show, now the assessment is reflective and in simple mode.
-- **G19 (describe layout):** whether the describe form gets the layout of the assessment (one question per row, with its explanation folded), or stays the catalogue's form.
-- **G21 (website):** which of the suggestions for the deliverable pages to take on.
+- **G21.1 (page footer):** whether each deliverable's page gets the same footer (the tracker sentence, the AI note), as suggested; 1A and 3A already moved the tracker sentence there.
 
 - **E2:** decided: SURF's PID service (Handle, ePIC), with PIDINST as the guide for the metadata. Still needed: a prefix and the credentials (as repository secrets `PID_API`, `PID_PREFIX`, `PID_USER`, `PID_PASSWORD` of the catalogue, and `PID_MINT_TOKEN` where the API runs). SURF's implementation page on the servicedesk wiki could not be read here (it blocks automated visitors), so the details of SURF's API (address, authentication) are to be confirmed against it.
 - **C3:** which "(under discussion)" passages are settled.
