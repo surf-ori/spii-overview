@@ -63,6 +63,13 @@ a branch" → Branch: `main` → folder `/ (root)`) once this branch is merged. 
 
 ## Look and navigation (2026-11-26)
 
-`index.html` loads the [SPII design system](https://surf-ori.github.io/spii-design-system/) (`spii.css`, `spii-nav.js`): the shared top bar with the menu and theme choice, the floating Feedback button (it opens `.github/ISSUE_TEMPLATE/feedback.yml`, field `feedback`) and the favicon. Dark tokens apply under `:root[data-theme="dark"]` and, for "system", under the dark-mode media query. The hero diagram keeps its six polygons, each now a link to its deliverable that shows the deliverable's colour and pictogram on hover or focus (geometry and pictograms from the design system's `tools/build-assets.py`). Each card carries its deliverable's hexagon and colour (`data-deliverable` on `.deliv-cell`).
+`index.html` loads the [SPII design system](https://surf-ori.github.io/spii-design-system/) (`spii.css`, `spii-nav.js`): the shared top bar with the menu and theme choice, the floating Feedback button (it opens `.github/ISSUE_TEMPLATE/feedback.yml`, field `feedback`) and the favicon. Dark tokens apply under `:root[data-theme="dark"]` and, for "system", under the dark-mode media query.
 
-The GORC elements of each deliverable (primary and secondary, from the design system's `spii-deliverables.json`, `deliverables[].gorc`) show on each card and in the section `#gorc` (honeycomb, a button per deliverable, matrix). Both are built by a script from `SPII.deliverableGorc`; without the design system the section stays hidden and the cards stay as they are.
+Layout (feedback 19 December 2026), top to bottom:
+
+- **Hero** with two buttons into the page: "Learn about the framework" (`#framework`) and "Learn about the tools" (`#start`). The hero diagram keeps its six polygons (geometry and pictograms from the design system's `tools/build-assets.py`). They always show their colour and pictogram, a hover or focus highlights one and names it in the caption, and each links to its card further down (`#d-1a` … `#d-3b`).
+- **Start here** (the one app: find services, or add an infrastructure).
+- **About SPII**, open: what SPII is, the problem, the proposed solution (map, align, interoperate).
+- **The reference framework and its tools** (`#framework`; the old `#deliverables` anchor lands here). There are three columns, one per step: Describe (2A over 2B), Principles (1A over 1B), Interoperability (3A over 3B). Each column has three rows: the GORC elements of the step (honeycomb from `SPII.deliverableGorc`, with a hover or focus explanation of GORC), the reference-model card, and the tool card. The tool buttons open the step in the one app (`#infrastructure/describe`, `/principles`, `/interoperability`). The column colours follow the design system, in three tints: GORC lightest, reference model middle, tool darkest.
+- **Way of working**, folded.
+- The footer.
