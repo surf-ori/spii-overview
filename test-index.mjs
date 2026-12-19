@@ -86,7 +86,8 @@ assert.match(
 console.log('Task 1 (shell + tokens): OK');
 
 // --- Task 2: nav + hero ---
-assert.match(html, /href="#deliverables"/, 'nav or hero must link to #deliverables');
+assert.match(html, /href="#framework"/, 'nav or hero must link to #framework');
+assert.match(html, /id="deliverables"/, 'the old address #deliverables must still land on the framework section');
 assert.match(html, /href="#about"/, 'nav or hero must link to #about');
 
 const heroHeadline = 'A coherent and connected Open Science infrastructure for the Netherlands.';
@@ -97,16 +98,34 @@ assert.ok(
   heroSubtext.split(/\s+/).length <= 20,
   'hero subtext must stay at or under 20 words per the design spec'
 );
-assert.ok(html.includes('View the deliverables'), 'hero must include the primary CTA');
-assert.ok(html.includes('Read the background'), 'hero must include the secondary CTA');
+// hero (feedback 19 December 2026): two buttons into the page, hexagons that show their pictogram and go to their card
+assert.ok(html.includes('href="#framework">Learn about the framework<'), 'hero must include the framework button');
+assert.ok(html.includes('href="#start">Learn about the tools<'), 'hero must include the tools button');
+for (const id of ['1a', '1b', '2a', '2b', '3a', '3b']) {
+  assert.ok(html.includes(`<a href="#d-${id}"`), `hero hexagon ${id} must go to its card below`);
+  assert.ok(html.includes(`id="d-${id}"`), `card ${id} must exist`);
+}
+assert.ok(!/\.picto\{opacity:0/.test(html), 'pictograms must always show');
 
 const hexagonCount = (html.match(/<polygon/g) || []).length;
 assert.equal(hexagonCount, 6, 'hero diagram must draw six hexagons (3 reference-model + 3 tools)');
 
 console.log('Task 2 (nav + hero): OK');
 
-// --- Task 3: deliverables grid ---
-assert.match(html, /id="deliverables"/, 'deliverables section must exist with id="deliverables"');
+// --- Task 3: the reference framework and its tools (three columns: GORC, reference model, tool) ---
+assert.match(html, /id="framework"/, 'the framework section must exist with id="framework"');
+assert.ok(!html.includes('id="gorc"'), 'the separate GORC section is gone');
+const fw = html.match(/<section id="framework"[^>]*>([\s\S]*?)<\/section>/)[1];
+const cols = fw.split('class="fw-col"').slice(1);
+assert.equal(cols.length, 3, 'three columns');
+const want = [['2b', '2a', '2b', '#infrastructure/describe'], ['1b', '1a', '1b', '#infrastructure/principles'], ['3b', '3a', '3b', '#infrastructure/interoperability']];
+cols.forEach((c, i) => {
+  const [hive, model, tool, route] = want[i];
+  assert.ok(c.indexOf('fw-gorc') < c.indexOf('fw-model') && c.indexOf('fw-model') < c.indexOf('fw-tool'), `column ${i + 1}: GORC, then reference model, then tool`);
+  assert.ok(c.includes(`class="hive" data-deliverable="${hive}"`), `column ${i + 1}: GORC honeycomb of ${hive}`);
+  assert.ok(c.includes(`id="d-${model}"`) && c.includes(`id="d-${tool}"`), `column ${i + 1}: the pair ${model} and ${tool}`);
+  assert.ok(c.includes(`https://surf-ori.github.io/spii-1b-principles-alignment-tool/${route}"`), `column ${i + 1}: the tool button opens its step`);
+});
 
 const deliverables = [
   ['1A', 'Values and Principles', 'Shared values and principles that define a connected Open Science infrastructure.'],
@@ -128,8 +147,8 @@ for (const code of deliverables.map((d) => d[0])) {
   assert.equal(occurrences, 1, `deliverable code ${code} must appear exactly once`);
 }
 
-assert.match(html, /grid-template-columns:\s*1fr 1fr 1fr/, 'deliverables grid must use a three-column CSS grid');
-assert.match(html, /@media \(max-width:\s*768px\)/, 'deliverables grid must collapse to one column under 768px');
+assert.match(html, /\.fw-grid\{display:grid; grid-template-columns:repeat\(3, minmax\(0,1fr\)\)/, 'the framework uses a three-column CSS grid');
+assert.match(html, /@media \(max-width:900px\)\{\n    \.fw-grid\{grid-template-columns:minmax\(0,1fr\)/, 'the framework collapses to one column under 900px');
 
 console.log('Task 3 (deliverables grid): OK');
 
@@ -167,7 +186,8 @@ assert.ok(start.includes('href="https://surf-ori.github.io/spii-1b-principles-al
 assert.ok(start.includes('href="https://surf-ori.github.io/spii-1b-principles-alignment-tool/#add">I provide an infrastructure<'), 'Start here must link providers to their route: the one app');
 assert.ok(start.includes('https://surf-ori.github.io/spii-1b-principles-alignment-tool/'), 'Start here must point those who come for 1B straight there');
 assert.ok(existsSync(new URL('./assets/start-catalogue.webp', import.meta.url)), 'the Start here picture must be in assets/');
-assert.ok(html.indexOf('id="start"') < html.indexOf('id="deliverables"'), 'Start here must come before the deliverables');
+assert.ok(html.indexOf('id="start"') < html.indexOf('id="about"') && html.indexOf('id="about"') < html.indexOf('id="framework"') && html.indexOf('id="framework"') < html.indexOf('id="way-of-working"'), 'order: Start here, About, framework, way of working');
+assert.ok(!/<section id="about"[^>]*>\s*<details/.test(html) && /<section id="way-of-working"[^>]*>\s*<details class="fold">/.test(html), 'About is open, the way of working folded');
 
 const fontFiles = readdirSync(new URL('./fonts/', import.meta.url)).filter((f) => f.endsWith('.woff2'));
 assert.ok(fontFiles.length >= 3, 'fonts/ must contain the self-hosted woff2 files');
