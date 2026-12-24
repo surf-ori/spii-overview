@@ -209,6 +209,7 @@ From the walk through the app (screenshots of Describe, Interoperability and the
 | H13 | The scale: a checkbox instead of the switch (its state could not be seen), and off by default for the interoperability guidelines too | app | ☑ |
 | H14 | Data contracts that sound grown-up: G3 follows the sections of ODCS v3.2.0 (with the AI context of datacontract.com), each section pointing to what Describe, the principles and Part B already hold; the schema carries the FAIR fields with their allowed values, the servers the endpoint and protocol (OAI-PMH as a custom server); G3 cut to four (draft 0.5) | 3A, 3B framework and checks, catalogue, app | ☑ |
 | H15 | The overview page: hero buttons into the page, hexagons with their pictograms that go to their cards, About SPII (what, the problem, the solution), the framework and its tools in three columns (GORC, reference model, tool, in three tints); the GORC section gone | overview, app | ☑ |
+| H16 | Modular research objects (VIT^L, OXA, MIRA): the content of publications named in the scope (JATS, MECA, OXA), modular research objects to watch at the end of Part B (OXA, MIRA, nanopublications, RAiD as the graph around a research activity, with SURF as the RAiD Registration Agency for Europe), an open question for the working group | 3A, 3B framework | ☑ |
 | H8 | The questions with choices: an option to fill in one's own answer | app | ☑ |
 | H9 | Questions with choices for "Interoperability of the service" (Part C) too | 3B framework, app | ☑ |
 
@@ -262,6 +263,7 @@ marked done here.
 | 19 Dec | H15 (the overview page in a new order; the app opens the step an address names) | [spii-overview#43](https://github.com/surf-ori/spii-overview/pull/43), [spii-1b-principles-alignment-tool#108](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/108) |
 | 19 Dec | H14 (G3 by the sections of ODCS: guidelines draft 0.5, framework v0.5 with the core-section check, the contract generator, the app showing what each section reuses and carrying old answers over) | [spii-3a-capabilities-interoperability#32](https://github.com/surf-ori/spii-3a-capabilities-interoperability/pull/32), [#33](https://github.com/surf-ori/spii-3a-capabilities-interoperability/pull/33), [eosc-services-catalog#38](https://github.com/surf-ori/eosc-services-catalog/pull/38), [spii-3b-toolbox-shared-tools#24](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/24), [#25](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/25), [spii-1b-principles-alignment-tool#109](https://github.com/surf-ori/spii-1b-principles-alignment-tool/pull/109) |
 
+| 23 Dec | H16 (modular research objects in the guidelines) | [spii-3a-capabilities-interoperability#34](https://github.com/surf-ori/spii-3a-capabilities-interoperability/pull/34), [spii-3b-toolbox-shared-tools#26](https://github.com/surf-ori/spii-3b-toolbox-shared-tools/pull/26) |
 ## Decisions needed
 
 
